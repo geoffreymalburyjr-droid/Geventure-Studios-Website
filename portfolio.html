@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio · Geventure Studios</title>
+<meta name="description" content="Portraits, weddings, product, real estate and moments, photographed by Geoffrey Albury of Geventure Studios.">
+<link rel="icon" type="image/png" href="assets/img/logo-white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&amp;family=Playfair+Display:ital,wght@0,400;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0a0a0a}
+a{color:#F2F0EB;text-decoration:none}a:hover{color:#ffffff}
+.tile{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.tile img{transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .5s;filter:saturate(.92) brightness(.94)}
+.tile .vf{transition:inset .45s cubic-bezier(.2,.8,.2,1),opacity .3s;opacity:.7}
+.tile:hover,.tile:focus-visible{transform:translateY(-6px);box-shadow:0 0 0 1px rgba(242,240,235,.5),0 30px 50px -24px rgba(242,240,235,.25)}
+.tile:hover img,.tile:focus-visible img{transform:scale(1.035);filter:none}
+.tile:hover .vf,.tile:focus-visible .vf{inset:24px;opacity:1}
+.arrow:hover{border-color:#F2F0EB}
+.side-arrow{opacity:.6;transition:opacity .3s,border-color .3s}.side-arrow:hover,.side-arrow:focus-visible{opacity:1;border-color:rgba(242,240,235,.6)}
+.strip{scrollbar-width:none;-webkit-overflow-scrolling:touch;user-select:none;-webkit-user-select:none}
+.strip::-webkit-scrollbar{display:none}
+.strip.dragging{scroll-snap-type:none !important;cursor:grabbing}
+.strip.dragging .tile{pointer-events:none}
+
+html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+
+<div style="background: #0a0a0a; color: #F2F0EB; font-family: Inter, sans-serif; font-weight: 300; min-height: 100vh" id="root">
+
+<header style="max-width: 1240px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between">
+  <a href="index.html" style="display: flex; align-items: center; gap: 12px">
+    <img src="assets/img/logo-white.png" alt="" style="width: 30px; height: auto">
+    <span style="font-size: 14px; letter-spacing: 0.42em">GEVENTURE</span>
+  </a>
+  <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 30px; align-items: center; font-size: 14px; color: #bdbdbd">
+    <a href="index.html" style="color: #bdbdbd">Home</a>
+    <a href="index.html#interviews" style="color: #bdbdbd">Interviews</a>
+    <a href="hold-space.html" style="color: #bdbdbd">The Game</a>
+    <a href="index.html#about" style="color: #bdbdbd">About</a>
+    <a href="portfolio.html" style="color: #F2F0EB; border-bottom: 1px solid #F2F0EB; padding-bottom: 4px">Portfolio</a>
+    <a href="index.html#contact" style="padding: 12px 20px; border: 1px solid #F2F0EB; border-radius: 999px; color: #F2F0EB">Work with me</a>
+  </nav>
+</header>
+
+<!-- intro -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 80px 32px 60px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
+  <span style="font-size: 12px; letter-spacing: 0.44em; padding-left: 0.44em; color: #9a9a9a">GEVENTURE STUDIOS &#183; PORTFOLIO</span>
+  <h1 style="margin: 0; font-weight: 200; font-size: clamp(46px, 6vw, 86px); line-height: 1.04">Let's make something <span style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400">bold.</span></h1>
+  <div style="width: 56px; height: 1px; background: rgba(242,240,235,0.35); margin: 8px 0"></div>
+</section>
+
+<!-- galleries -->
+<div style="max-width: 1320px; margin: 0 auto; padding: 40px 32px 130px; display: flex; flex-direction: column; gap: 120px">
+  
+    <section id="portraits" style="display: flex; flex-direction: column; gap: 26px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; padding-top: 26px; border-top: 1px solid #222">
+        <div style="display: flex; align-items: baseline; gap: 22px">
+          <h2 style="margin: 0; font-weight: 200; font-size: clamp(30px, 3.4vw, 46px)">Portraits</h2>
+        </div>
+        <span style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 19px; color: #a9a9a9">Capturing people as they are.</span>
+      </div>
+
+      <!-- light frame + strip -->
+      <div style="position: relative; padding: 16px; border: 1px solid rgba(242,240,235,0.2); border-radius: 30px; background: rgba(242,240,235,0.025)">
+        <button type="button" class="side-arrow" data-act="prev" aria-label="Previous Portraits photos" style="position: absolute; left: -66px; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(242,240,235,0.18); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F2F0EB" stroke-width="1.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="side-arrow" data-act="next" aria-label="Next Portraits photos" style="position: absolute; right: -66px; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(242,240,235,0.18); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F2F0EB" stroke-width="1.4"><path d="M9 5l7 7-7 7"/></svg></button>
+        <div class="strip" style="display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: auto; overscroll-behavior-x: contain; padding: 10px 0 6px; border-radius: 16px; cursor: grab; touch-action: pan-x pan-y">
+            
+              <button type="button" class="tile" data-i="0" aria-label="View Portraits photo 1 of 7" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/portraits-1.jpg" alt="Portraits photo 1" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+              <button type="button" class="tile" data-i="1" aria-label="View Portraits photo 2 of 7" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/portraits-2.jpg" alt="Portraits photo 2" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+              <button type="button" class="tile" data-i="2" aria-label="View Portraits photo 3 of 7" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/portraits-3.jpg" alt="Portraits photo 3" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+              <button type="button" class="tile" data-i="3" aria-label="View Portraits photo 4 of 7" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/portraits-4.jpg" alt="Portraits photo 4" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+              <button type="button" class="tile" data-i="4" aria-label="View Portraits photo 5 of 7" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/portraits-5.jpg" alt="Portraits photo 5" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+              <button type="button" class="tile" data-i="5" aria-label="View Portraits photo 6 of 7" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/portraits-6.jpg" alt="Portraits photo 6" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+              <button type="button" class="tile" data-i="6" aria-label="View Portraits photo 7 of 7" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/portraits-7.jpg" alt="Portraits photo 7" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+        </div>
+      </div>
+
+      <!-- pager -->
+      <span style="align-self: center; position: relative; width: 200px; height: 2px; border-radius: 2px; background: rgba(242,240,235,0.14); overflow: hidden"><span class="bar" style="position: absolute; top: 0; bottom: 0; border-radius: 2px; background: #F2F0EB; transition: left .15s linear, width .3s; width: 30%; left: 0"></span></span>
+    </section>
+  
+    <section id="weddings" style="display: flex; flex-direction: column; gap: 26px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; padding-top: 26px; border-top: 1px solid #222">
+        <div style="display: flex; align-items: baseline; gap: 22px">
+          <h2 style="margin: 0; font-weight: 200; font-size: clamp(30px, 3.4vw, 46px)">Weddings</h2>
+        </div>
+        <span style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 19px; color: #a9a9a9">Some things last forever.</span>
+      </div>
+
+      <!-- light frame + strip -->
+      <div style="position: relative; padding: 16px; border: 1px solid rgba(242,240,235,0.2); border-radius: 30px; background: rgba(242,240,235,0.025)">
+        <button type="button" class="side-arrow" data-act="prev" aria-label="Previous Weddings photos" style="position: absolute; left: -66px; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(242,240,235,0.18); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F2F0EB" stroke-width="1.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="side-arrow" data-act="next" aria-label="Next Weddings photos" style="position: absolute; right: -66px; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(242,240,235,0.18); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F2F0EB" stroke-width="1.4"><path d="M9 5l7 7-7 7"/></svg></button>
+        <div class="strip" style="display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: auto; overscroll-behavior-x: contain; padding: 10px 0 6px; border-radius: 16px; cursor: grab; touch-action: pan-x pan-y">
+            
+              <button type="button" class="tile" data-i="0" aria-label="View Weddings photo 1 of 3" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/weddings-1.jpg" alt="Weddings photo 1" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+              <button type="button" class="tile" data-i="1" aria-label="View Weddings photo 2 of 3" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/weddings-2.jpg" alt="Weddings photo 2" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+              <button type="button" class="tile" data-i="2" aria-label="View Weddings photo 3 of 3" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/weddings-3.jpg" alt="Weddings photo 3" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+        </div>
+      </div>
+
+      <!-- pager -->
+      <span style="align-self: center; position: relative; width: 200px; height: 2px; border-radius: 2px; background: rgba(242,240,235,0.14); overflow: hidden"><span class="bar" style="position: absolute; top: 0; bottom: 0; border-radius: 2px; background: #F2F0EB; transition: left .15s linear, width .3s; width: 30%; left: 0"></span></span>
+    </section>
+  
+    <section id="product" style="display: flex; flex-direction: column; gap: 26px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; padding-top: 26px; border-top: 1px solid #222">
+        <div style="display: flex; align-items: baseline; gap: 22px">
+          <h2 style="margin: 0; font-weight: 200; font-size: clamp(30px, 3.4vw, 46px)">Product</h2>
+        </div>
+        <span style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 19px; color: #a9a9a9">Images that sell.</span>
+      </div>
+
+      <!-- light frame + strip -->
+      <div style="position: relative; padding: 16px; border: 1px solid rgba(242,240,235,0.2); border-radius: 30px; background: rgba(242,240,235,0.025)">
+        <button type="button" class="side-arrow" data-act="prev" aria-label="Previous Product photos" style="position: absolute; left: -66px; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(242,240,235,0.18); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F2F0EB" stroke-width="1.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="side-arrow" data-act="next" aria-label="Next Product photos" style="position: absolute; right: -66px; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(242,240,235,0.18); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F2F0EB" stroke-width="1.4"><path d="M9 5l7 7-7 7"/></svg></button>
+        <div class="strip" style="display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: auto; overscroll-behavior-x: contain; padding: 10px 0 6px; border-radius: 16px; cursor: grab; touch-action: pan-x pan-y">
+            
+              <button type="button" class="tile" data-i="0" aria-label="View Product photo 1 of 10" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/product-1.jpg" alt="Product photo 1" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+              <button type="button" class="tile" data-i="1" aria-label="View Product photo 2 of 10" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/product-2.jpg" alt="Product photo 2" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+              <button type="button" class="tile" data-i="2" aria-label="View Product photo 3 of 10" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/product-3.jpg" alt="Product photo 3" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+              <button type="button" class="tile" data-i="3" aria-label="View Product photo 4 of 10" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/product-4.jpg" alt="Product photo 4" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+              <button type="button" class="tile" data-i="4" aria-label="View Product photo 5 of 10" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/product-5.jpg" alt="Product photo 5" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+              <button type="button" class="tile" data-i="5" aria-label="View Product photo 6 of 10" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/product-6.jpg" alt="Product photo 6" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+              <button type="button" class="tile" data-i="6" aria-label="View Product photo 7 of 10" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/product-7.jpg" alt="Product photo 7" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+              <button type="button" class="tile" data-i="7" aria-label="View Product photo 8 of 10" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/product-8.jpg" alt="Product photo 8" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+              <button type="button" class="tile" data-i="8" aria-label="View Product photo 9 of 10" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/product-9.jpg" alt="Product photo 9" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+              <button type="button" class="tile" data-i="9" aria-label="View Product photo 10 of 10" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/product-10.jpg" alt="Product photo 10" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+        </div>
+      </div>
+
+      <!-- pager -->
+      <span style="align-self: center; position: relative; width: 200px; height: 2px; border-radius: 2px; background: rgba(242,240,235,0.14); overflow: hidden"><span class="bar" style="position: absolute; top: 0; bottom: 0; border-radius: 2px; background: #F2F0EB; transition: left .15s linear, width .3s; width: 30%; left: 0"></span></span>
+    </section>
+  
+    <section id="real-estate" style="display: flex; flex-direction: column; gap: 26px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; padding-top: 26px; border-top: 1px solid #222">
+        <div style="display: flex; align-items: baseline; gap: 22px">
+          <h2 style="margin: 0; font-weight: 200; font-size: clamp(30px, 3.4vw, 46px)">Real Estate</h2>
+        </div>
+        <span style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 19px; color: #a9a9a9">Bright, inviting spaces that help listings stand out.</span>
+      </div>
+
+      <!-- light frame + strip -->
+      <div style="position: relative; padding: 16px; border: 1px solid rgba(242,240,235,0.2); border-radius: 30px; background: rgba(242,240,235,0.025)">
+        <button type="button" class="side-arrow" data-act="prev" aria-label="Previous Real Estate photos" style="position: absolute; left: -66px; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(242,240,235,0.18); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F2F0EB" stroke-width="1.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="side-arrow" data-act="next" aria-label="Next Real Estate photos" style="position: absolute; right: -66px; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(242,240,235,0.18); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F2F0EB" stroke-width="1.4"><path d="M9 5l7 7-7 7"/></svg></button>
+        <div class="strip" style="display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: auto; overscroll-behavior-x: contain; padding: 10px 0 6px; border-radius: 16px; cursor: grab; touch-action: pan-x pan-y">
+            
+              <button type="button" class="tile" data-i="0" aria-label="View Real Estate photo 1 of 9" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/real-estate-1.jpg" alt="Real Estate photo 1" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+              <button type="button" class="tile" data-i="1" aria-label="View Real Estate photo 2 of 9" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/real-estate-2.jpg" alt="Real Estate photo 2" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+              <button type="button" class="tile" data-i="2" aria-label="View Real Estate photo 3 of 9" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/real-estate-3.jpg" alt="Real Estate photo 3" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+              <button type="button" class="tile" data-i="3" aria-label="View Real Estate photo 4 of 9" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/real-estate-4.jpg" alt="Real Estate photo 4" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+              <button type="button" class="tile" data-i="4" aria-label="View Real Estate photo 5 of 9" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/real-estate-6.jpg" alt="Real Estate photo 5" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+              <button type="button" class="tile" data-i="5" aria-label="View Real Estate photo 6 of 9" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/real-estate-7.jpg" alt="Real Estate photo 6" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+              <button type="button" class="tile" data-i="6" aria-label="View Real Estate photo 7 of 9" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/real-estate-8.jpg" alt="Real Estate photo 7" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+              <button type="button" class="tile" data-i="7" aria-label="View Real Estate photo 8 of 9" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/real-estate-9.jpg" alt="Real Estate photo 8" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+              <button type="button" class="tile" data-i="8" aria-label="View Real Estate photo 9 of 9" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/real-estate-10.jpg" alt="Real Estate photo 9" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+        </div>
+      </div>
+
+      <!-- pager -->
+      <span style="align-self: center; position: relative; width: 200px; height: 2px; border-radius: 2px; background: rgba(242,240,235,0.14); overflow: hidden"><span class="bar" style="position: absolute; top: 0; bottom: 0; border-radius: 2px; background: #F2F0EB; transition: left .15s linear, width .3s; width: 30%; left: 0"></span></span>
+    </section>
+  
+    <section id="misc" style="display: flex; flex-direction: column; gap: 26px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; padding-top: 26px; border-top: 1px solid #222">
+        <div style="display: flex; align-items: baseline; gap: 22px">
+          <h2 style="margin: 0; font-weight: 200; font-size: clamp(30px, 3.4vw, 46px)">Miscellaneous</h2>
+        </div>
+        <span style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 19px; color: #a9a9a9">Moments that don't fit in a box.</span>
+      </div>
+
+      <!-- light frame + strip -->
+      <div style="position: relative; padding: 16px; border: 1px solid rgba(242,240,235,0.2); border-radius: 30px; background: rgba(242,240,235,0.025)">
+        <button type="button" class="side-arrow" data-act="prev" aria-label="Previous Miscellaneous photos" style="position: absolute; left: -66px; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(242,240,235,0.18); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F2F0EB" stroke-width="1.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="side-arrow" data-act="next" aria-label="Next Miscellaneous photos" style="position: absolute; right: -66px; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(242,240,235,0.18); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F2F0EB" stroke-width="1.4"><path d="M9 5l7 7-7 7"/></svg></button>
+        <div class="strip" style="display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: auto; overscroll-behavior-x: contain; padding: 10px 0 6px; border-radius: 16px; cursor: grab; touch-action: pan-x pan-y">
+            
+              <button type="button" class="tile" data-i="0" aria-label="View Miscellaneous photo 1 of 4" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/misc-1.jpg" alt="Miscellaneous photo 1" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+              <button type="button" class="tile" data-i="1" aria-label="View Miscellaneous photo 2 of 4" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/misc-2.jpg" alt="Miscellaneous photo 2" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+              <button type="button" class="tile" data-i="2" aria-label="View Miscellaneous photo 3 of 4" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/misc-3.jpg" alt="Miscellaneous photo 3" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+              <button type="button" class="tile" data-i="3" aria-label="View Miscellaneous photo 4 of 4" style="position: relative; flex: 0 0 clamp(300px, 36vw, 520px); aspect-ratio: 4 / 5; scroll-snap-align: start; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #151515; cursor: zoom-in; box-shadow: 0 0 0 1px rgba(242,240,235,0.16)">
+                <img src="assets/portfolio/misc-4.jpg" alt="Miscellaneous photo 4" draggable="false" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; pointer-events: none">
+                <span class="vf" aria-hidden="true" style="position: absolute; inset: 16px; pointer-events: none">
+                  <span style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-left: 1.5px solid #F2F0EB"></span>
+                  <span style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 1.5px solid #F2F0EB; border-right: 1.5px solid #F2F0EB"></span>
+                </span>
+              </button>
+            
+        </div>
+      </div>
+
+      <!-- pager -->
+      <span style="align-self: center; position: relative; width: 200px; height: 2px; border-radius: 2px; background: rgba(242,240,235,0.14); overflow: hidden"><span class="bar" style="position: absolute; top: 0; bottom: 0; border-radius: 2px; background: #F2F0EB; transition: left .15s linear, width .3s; width: 30%; left: 0"></span></span>
+    </section>
+  
+</div>
+
+<!-- booking -->
+<section style="background: #F2F0EB; color: #111">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 100px 32px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+    <span style="font-size: 12px; letter-spacing: 0.4em; color: #5f5f5f">BOOK A SESSION</span>
+    <h2 style="margin: 0; font-weight: 200; font-size: clamp(34px, 4vw, 52px); line-height: 1.12; max-width: 760px">You bring the moment. <span style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400">I'll make you feel at home in it.</span></h2>
+    <a href="index.html#contact" style="margin-top: 6px; padding: 18px 32px; border-radius: 999px; background: #0a0a0a; color: #F2F0EB; font-size: 15px">Book a session</a>
+  </div>
+</section>
+
+<footer style="border-top: 1px solid #222; padding: 36px 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; max-width: 1240px; margin: 0 auto; font-size: 13px; color: #8f8f8f">
+  <span style="display: flex; align-items: center; gap: 10px"><img src="assets/img/logo-white.png" alt="" style="width: 20px; height: auto">&#169; Geventure &#183; Geoffrey Albury</span>
+  <span style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 15px; color: #bdbdbd">A safe space to share.</span>
+  <a href="https://www.instagram.com/geventure/" style="color: #8f8f8f">@geventure &#8599;</a>
+</footer>
+
+<!-- full-screen viewer -->
+
+  <div id="lb" role="dialog" aria-label="Photo viewer" style="display: none; position: fixed; inset: 0; z-index: 100; background: rgba(5,5,5,0.97); align-items: center; justify-content: center; padding: 56px 90px">
+    <img id="lbImg" src="" alt="" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4px; box-shadow: 0 0 0 1px rgba(242,240,235,0.15)">
+    <button type="button" id="lbClose" aria-label="Close" style="position: absolute; top: 18px; right: 18px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #444; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2F0EB" stroke-width="1.5"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <button type="button" class="arrow" id="lbPrev" aria-label="Previous photo" style="position: absolute; left: 20px; top: 50%; margin-top: -28px; width: 56px; height: 56px; border-radius: 50%; border: 1px solid #3a3a3a; background: rgba(10,10,10,0.5); cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2F0EB" stroke-width="1.5"><path d="M15 4 7 12l8 8"/></svg></button>
+    <button type="button" class="arrow" id="lbNext" aria-label="Next photo" style="position: absolute; right: 20px; top: 50%; margin-top: -28px; width: 56px; height: 56px; border-radius: 50%; border: 1px solid #3a3a3a; background: rgba(10,10,10,0.5); cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2F0EB" stroke-width="1.5"><path d="m9 4 8 8-8 8"/></svg></button>
+    <span aria-live="polite" style="position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); font-size: 12px; letter-spacing: 0.2em; color: rgba(242,240,235,0.75)" id="lbCount"></span>
+  </div>
+
+</div>
+
+<script>
+(function(){var r=document.getElementById('root');function fit(){var w=window.innerWidth;if(w>=700){r.style.width='1440px';r.style.zoom=Math.min(1,w/1440);}else{r.style.width='';r.style.zoom='';}}window.addEventListener('resize',fit);fit();})();
+
+function makeStrip(el,gap,onMeasure){
+  var step=function(){return el.firstElementChild?el.firstElementChild.offsetWidth+gap:250;};
+  var raf=0;el.addEventListener('scroll',function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){onMeasure&&onMeasure(el,step());});},{passive:true});
+  var g=null;el.justDragged=false;
+  el.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;g={x0:e.clientX,sl:el.scrollLeft,moved:false,id:e.pointerId};});
+  el.addEventListener('pointermove',function(e){if(!g)return;var dx=e.clientX-g.x0;if(!g.moved&&Math.abs(dx)>6){g.moved=true;el.classList.add('dragging');try{el.setPointerCapture(g.id);}catch(_){}}if(g.moved)el.scrollLeft=g.sl-dx;});
+  var up=function(){if(!g)return;var moved=g.moved;g=null;if(!moved)return;var left=el.scrollLeft,s=step();el.classList.remove('dragging');el.scrollLeft=left;el.scrollTo({left:Math.round(left/s)*s,behavior:'smooth'});el.justDragged=true;setTimeout(function(){el.justDragged=false;},60);};
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+  el.addEventListener('dragstart',function(e){e.preventDefault();});
+  requestAnimationFrame(function(){onMeasure&&onMeasure(el,step());});
+  return {prev:function(n){el.scrollBy({left:-step()*(n||1),behavior:'smooth'});},next:function(n){el.scrollBy({left:step()*(n||1),behavior:'smooth'});}};
+}
+
+document.querySelectorAll('section[id] .strip').forEach(function(el){
+  var sec=el.closest('section'),bar=sec.querySelector('.bar');
+  var st=makeStrip(el,20,function(el){var span=el.scrollWidth-el.clientWidth;var p=span>1?Math.min(1,Math.max(0,el.scrollLeft/span)):0;var w=Math.max(12,100*Math.min(1,el.clientWidth/el.scrollWidth));bar.style.width=w+'%';bar.style.left=(p*(100-w))+'%';});
+  sec.querySelector('[data-act=prev]').onclick=function(){st.prev(1);};
+  sec.querySelector('[data-act=next]').onclick=function(){st.next(1);};
+  el.addEventListener('click',function(e){var t=e.target.closest('.tile');if(!t||el.justDragged)return;openLb(sec,+t.dataset.i);});
+});
+var lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),set=[],at=0,title='';
+function show(){at=(at+set.length)%set.length;lbImg.src=set[at];lbImg.alt=title+' photo '+(at+1);document.getElementById('lbCount').textContent=(at+1)+' / '+set.length;}
+function openLb(sec,i){title=sec.querySelector('h2').textContent;set=[].map.call(sec.querySelectorAll('.tile img'),function(x){return x.getAttribute('src');});at=i;show();lb.style.display='flex';document.body.style.overflow='hidden';}
+function closeLb(){lb.style.display='none';document.body.style.overflow='';}
+document.getElementById('lbClose').onclick=closeLb;
+document.getElementById('lbPrev').onclick=function(e){e.stopPropagation();at--;show();};
+document.getElementById('lbNext').onclick=function(e){e.stopPropagation();at++;show();};
+lb.addEventListener('click',function(e){if(e.target===lb)closeLb();});
+document.addEventListener('keydown',function(e){if(lb.style.display!=='flex')return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft'){at--;show();}if(e.key==='ArrowRight'){at++;show();}});
+var x0=null;lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});lb.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50){at+=dx<0?1:-1;show();}});
+</script>
+</body>
+</html>

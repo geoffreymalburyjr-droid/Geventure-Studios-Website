@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geventure · a safe space to share</title>
+<meta name="description" content="Geventure by Geoffrey Albury: street interviews, content creation, photography and Hold Space, a card game for getting closer.">
+<link rel="icon" type="image/png" href="assets/img/logo-white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&amp;family=Playfair+Display:ital,wght@0,400;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0a0a0a}
+a{color:#F2F0EB;text-decoration:none}a:hover{color:#ffffff}
+input,select,textarea{font:inherit}
+.side-arrow{opacity:.6;transition:opacity .3s,border-color .3s}.side-arrow:hover,.side-arrow:focus-visible{opacity:1;border-color:rgba(242,240,235,.6)}
+.strip{scrollbar-width:none;-webkit-overflow-scrolling:touch;user-select:none;-webkit-user-select:none}
+.strip::-webkit-scrollbar{display:none}
+.strip.dragging{scroll-snap-type:none !important;cursor:grabbing}
+.strip.dragging .clip{pointer-events:none}
+.pile .under{position:absolute;inset:0;border-radius:14px;background:#0b0b0b;border:1px solid #2e2e2e;box-shadow:0 18px 30px -18px rgba(0,0,0,.45);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.pile .under::before{content:"";position:absolute;inset:12px;border:1px solid #2c2c2c;border-radius:8px}
+.pile .u1{transform:translate(4px,5px) rotate(2deg)}.pile .u2{transform:translate(-5px,9px) rotate(-3deg)}.pile .u3{transform:translate(7px,13px) rotate(4deg)}
+.pile:hover .u1{transform:translate(10px,6px) rotate(4deg)}.pile:hover .u2{transform:translate(-12px,10px) rotate(-6deg)}.pile:hover .u3{transform:translate(16px,14px) rotate(7deg)}
+.pile .flip{position:absolute;inset:0;padding:0;border:none;background:transparent;cursor:pointer;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.pile .flip:not(.turned):hover{transform:translateY(-8px) rotate(-1deg)}
+.pile .flip.turned{transform:translateY(-18px) rotateY(180deg)}
+.pile .flip.leaving{transform:translate(120%,-30px) rotate(18deg);opacity:0;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.pile .face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 34px 60px -28px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.12)}
+
+.clip img{filter:saturate(0.85) brightness(0.88);transition:filter .5s,transform .8s}
+.clip .film{transition:opacity .5s}
+.clip:hover img,.clip:focus-visible img{filter:none;transform:scale(1.03)}
+.clip:hover .film,.clip:focus-visible .film{opacity:0.45}
+
+html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+
+<div style="background: #0a0a0a; color: #F2F0EB; font-family: Inter, sans-serif; font-weight: 300; min-height: 100vh" id="root">
+
+<!-- NAV -->
+<header style="max-width: 1240px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between">
+  <a href="index.html" style="display: flex; align-items: center; gap: 12px">
+    <img src="assets/img/logo-white.png" alt="" style="width: 30px; height: auto">
+    <span style="font-size: 14px; letter-spacing: 0.42em">GEVENTURE</span>
+  </a>
+  <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 30px; align-items: center; font-size: 14px; color: #bdbdbd">
+    <a href="index.html" style="color: #F2F0EB; border-bottom: 1px solid #F2F0EB; padding-bottom: 4px">Home</a>
+    <a href="#interviews" style="color: #bdbdbd">Interviews</a>
+    <a href="hold-space.html" style="color: #bdbdbd">The Game</a>
+    <a href="#about" style="color: #bdbdbd">About</a>
+    <a href="portfolio.html" style="color: #bdbdbd">Portfolio</a>
+    <a href="#contact" style="padding: 12px 20px; border: 1px solid #F2F0EB; border-radius: 999px; color: #F2F0EB">Work with me</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section style="position: relative; overflow: hidden; padding: 110px 32px 120px; display: flex; flex-direction: column; align-items: center; text-align: center">
+  <div aria-hidden="true" style="position: absolute; left: 50%; top: 200px; width: 1100px; height: 1100px; margin-left: -550px; margin-top: -550px; border-radius: 50%; background: radial-gradient(circle, rgba(242,240,235,0.06) 0%, rgba(242,240,235,0) 60%); pointer-events: none"></div>
+  <img src="assets/img/logo-white.png" alt="Geventure logo" style="position: relative; width: 54px; height: auto">
+  <h1 style="position: relative; margin: 34px 0 0; font-weight: 200; font-size: clamp(40px, 6vw, 84px); letter-spacing: 0.32em; padding-left: 0.32em; line-height: 1">GEVENTURE</h1>
+  <div style="position: relative; margin: 30px 0 0; width: 56px; height: 1px; background: rgba(242,240,235,0.35)"></div>
+  <p style="position: relative; margin: 26px 0 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(24px, 2.6vw, 34px); color: #d9d7d2">a safe space to share</p>
+  <div style="position: relative; margin-top: 46px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px">
+    <a href="#interviews" style="padding: 16px 30px; border-radius: 999px; background: #F2F0EB; color: #0a0a0a; font-size: 15px; font-weight: 400">Watch the interviews</a>
+    <a href="portfolio.html" style="padding: 16px 30px; border-radius: 999px; border: 1px solid #4a4a4a; color: #F2F0EB; font-size: 15px">See my portfolio</a>
+  </div>
+</section>
+
+<!-- INTERVIEWS -->
+<section id="interviews" style="max-width: 1240px; margin: 0 auto; padding: 120px 32px; display: flex; flex-direction: column; gap: 44px">
+  <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px">
+    <span style="font-size: 12px; letter-spacing: 0.4em; color: #9a9a9a">THE INTERVIEWS</span>
+    <h2 style="margin: 0; font-weight: 200; font-size: clamp(34px, 4.2vw, 56px); line-height: 1.12; max-width: 760px">Thirty seconds of eye contact. <span style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400">Then the real questions.</span></h2>
+    <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #bdbdbd; max-width: 560px">New conversations every night at 10:30. Here are the latest two, and the ones you've watched the most.</p>
+  </div>
+
+  <!-- light frame -->
+  <div style="position: relative; padding: 16px; border: 1px solid rgba(242,240,235,0.22); border-radius: 30px; background: rgba(242,240,235,0.03)">
+    <button type="button" class="side-arrow" id="ivPrev" aria-label="Previous interviews" style="position: absolute; left: -66px; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(242,240,235,0.18); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F2F0EB" stroke-width="1.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="side-arrow" id="ivNext" aria-label="Next interviews" style="position: absolute; right: -66px; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(242,240,235,0.18); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F2F0EB" stroke-width="1.4"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div>
+      <div class="strip" id="ivStrip" style="display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; border-radius: 18px; cursor: grab">
+        
+      </div>
+    </div>
+  </div>
+
+  <!-- controls -->
+  <a href="https://www.instagram.com/geventure/reels/" style="align-self: center; display: flex; align-items: center; gap: 16px; font-size: 12px; letter-spacing: 0.42em; color: #F2F0EB"><span style="width: 34px; height: 1px; background: #555"></span>WATCH INTERVIEWS<span style="width: 34px; height: 1px; background: #555"></span></a>
+</section>
+
+<!-- full-screen player -->
+<div id="player" role="dialog" aria-label="Interview player" style="display: none; position: fixed; inset: 0; z-index: 100; background: rgba(5,5,5,0.96); flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px">
+    <button type="button" id="playerClose" aria-label="Close video" style="position: absolute; top: 20px; right: 20px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #444; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2F0EB" stroke-width="1.5"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <div id="playerStage"></div>
+    <span id="playerTag" style="font-size: 11px; letter-spacing: 0.3em; color: #8f8f8f"></span>
+  </div>
+
+<!-- CONTENT FOR BRANDS -->
+<section id="content" style="background: #111; border-top: 1px solid #1f1f1f; border-bottom: 1px solid #1f1f1f">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 120px 32px; display: flex; flex-wrap: wrap; gap: 64px">
+    <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 20px">
+      <span style="font-size: 12px; letter-spacing: 0.4em; color: #9a9a9a">CONTENT CREATION</span>
+      <h2 style="margin: 0; font-weight: 200; font-size: clamp(34px, 4vw, 52px); line-height: 1.12">Content that feels like <span style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400">a conversation,</span> not an ad.</h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #bdbdbd">I bring the same thing I bring to the street: people relax around me, so what we capture is honest. For brands, cafés and creators who want to be felt, not scrolled past.</p>
+      <a href="#contact" style="align-self: flex-start; margin-top: 8px; padding: 16px 28px; border-radius: 999px; background: #F2F0EB; color: #0a0a0a; font-size: 15px; font-weight: 400">Start a project</a>
+    </div>
+    <div style="flex: 1 1 520px; display: flex; flex-direction: column; border-top: 1px solid #2a2a2a">
+      <div style="padding: 24px 0; border-bottom: 1px solid #2a2a2a; display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: baseline; justify-content: space-between"><span style="font-family: 'Playfair Display', serif; font-size: 24px">Street &amp; interview content</span><span style="font-size: 15px; line-height: 1.6; color: #a9a9a9; max-width: 340px">Real people, real reactions, shot and cut for Reels and TikTok.</span></div>
+      <div style="padding: 24px 0; border-bottom: 1px solid #2a2a2a; display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: baseline; justify-content: space-between"><span style="font-family: 'Playfair Display', serif; font-size: 24px">Brand &amp; product photography</span><span style="font-size: 15px; line-height: 1.6; color: #a9a9a9; max-width: 340px">Cinematic, clean images of your product and the people behind it.</span></div>
+      <div style="padding: 24px 0; border-bottom: 1px solid #2a2a2a; display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: baseline; justify-content: space-between"><span style="font-family: 'Playfair Display', serif; font-size: 24px">Short-form editing</span><span style="font-size: 15px; line-height: 1.6; color: #a9a9a9; max-width: 340px">Minimal captions, clean cuts, nothing that covers a face.</span></div>
+      <div style="padding: 24px 0; border-bottom: 1px solid #2a2a2a; display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: baseline; justify-content: space-between"><span style="font-family: 'Playfair Display', serif; font-size: 24px">Portraits &amp; events</span><span style="font-size: 15px; line-height: 1.6; color: #a9a9a9; max-width: 340px">Portraits, weddings and celebrations, the moments people keep.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- THE GAME: draw a card (same stack mechanic as the geventure.com landing page) -->
+<section id="game" style="background: linear-gradient(180deg, #F4F2ED 0%, #EEEBE4 100%); color: #111; padding: 130px 32px 120px; display: flex; flex-direction: column; align-items: center; text-align: center">
+  <span style="font-size: 12px; letter-spacing: 0.4em; color: #6f6b64">TRY ONE NOW</span>
+  <h2 style="margin: 16px 0 0; font-weight: 200; font-size: clamp(34px, 4vw, 48px)">Draw a <span style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400">card.</span></h2>
+
+  <!-- stage -->
+  <div style="margin-top: 56px; position: relative; display: flex; justify-content: center">
+    <span aria-hidden="true" style="position: absolute; left: 50%; bottom: -34px; width: 360px; height: 46px; margin-left: -180px; border-radius: 50%; background: radial-gradient(closest-side, rgba(40,32,24,0.22), rgba(40,32,24,0))"></span>
+
+    <div class="pile" style="position: relative; width: 262px; aspect-ratio: 2.75 / 4.75; perspective: 1400px">
+      <span class="under u3" aria-hidden="true"></span><span class="under u2" aria-hidden="true"></span><span class="under u1" aria-hidden="true"></span>
+      <button type="button" class="flip" id="flip" aria-label="Draw a card">
+        <!-- card back -->
+        <span class="face" style="padding: 14px; background: #0b0b0b; border: 1px solid #333">
+          <span style="height: 100%; box-sizing: border-box; border: 1px solid #3a3a3a; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 20px 0; font-family: 'Playfair Display', serif; font-size: 22px; color: #F2F0EB">
+            <span class="cnum">I</span>
+            <span style="display: flex; flex-direction: column; align-items: center; gap: 16px"><span style="width: 96px; height: 96px; border-radius: 50%; border: 1px solid #4a4a4a; display: flex; align-items: center; justify-content: center"><img src="assets/img/logo-white.png" alt="" style="width: 56px; height: auto"></span><span style="font-family: Inter, sans-serif; font-weight: 200; font-size: 12px; letter-spacing: 0.4em; padding-left: 0.4em">HOLD SPACE</span></span>
+            <span class="cnum" style="transform: rotate(180deg)">I</span>
+          </span>
+        </span>
+        <!-- card front -->
+        <span class="face" style="transform: rotateY(180deg); background: #FFFFFF; color: #111; border: 1px solid #DDD9D0; display: flex; flex-direction: column; align-items: center; padding: 30px 24px 22px; box-sizing: border-box">
+          <img src="assets/img/logo-black.png" alt="" style="width: 18px; height: auto; margin-bottom: 10px">
+          <span style="font-family: Inter, sans-serif; font-size: 8px; letter-spacing: 0.42em; padding-left: 0.42em" id="clevel">I · THE SURFACE</span>
+          <span style="font-family: Inter, sans-serif; font-size: 7px; letter-spacing: 0.4em; padding-left: 0.4em; color: #6a6a6a; margin-top: 5px" id="csub">FOR ANYONE</span>
+          <span style="flex: 1; display: flex; align-items: center; font-family: 'Playfair Display', serif; font-style: italic; font-size: 24px; line-height: 1.3; text-wrap: balance" id="cq"></span>
+          <span style="width: 28px; height: 1px; background: #bdb9b0"></span>
+          <span style="font-family: Inter, sans-serif; font-size: 7px; letter-spacing: 0.35em; padding-left: 0.35em; margin-top: 9px; color: #6a6a6a">HOLD SPACE</span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <button type="button" id="drawBtn" style="margin-top: 78px; min-height: 52px; padding: 0 34px; border-radius: 999px; border: none; background: #0a0a0a; color: #F2F0EB; font-family: Inter, sans-serif; font-size: 15px; cursor: pointer">Draw a card</button>
+  <a href="hold-space.html" style="margin-top: 22px; font-size: 13px; letter-spacing: 0.14em; color: #5f5b55">The full game is still in development &#183; join the waitlist &#8594;</a>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="max-width: 1100px; margin: 0 auto; padding: 120px 32px; display: flex; flex-wrap: wrap; gap: 72px; align-items: center">
+  <div style="flex: 1 1 340px; display: flex; justify-content: center">
+    <div style="padding: 14px; border: 1px solid rgba(242,240,235,0.22); border-radius: 26px; width: min(400px, 100%); box-sizing: border-box">
+      <img src="assets/img/geoffrey.jpg" alt="Geoffrey Albury" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 16px; display: block">
+    </div>
+  </div>
+  <div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 24px">
+    <span style="font-size: 12px; letter-spacing: 0.4em; color: #9a9a9a">ABOUT ME</span>
+    <h2 style="margin: 0; font-weight: 200; font-size: clamp(40px, 4.6vw, 62px); line-height: 1.05">Geoffrey. <span style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400">With a G.</span></h2>
+    <p style="margin: 0; font-size: 18px; line-height: 1.8; color: #bdbdbd; max-width: 460px">I spent most of my life uncomfortable being me. Now I help people feel safe enough to be themselves, on the street, behind the camera, and in my own healing, out loud.</p>
+    <p style="margin: 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 22px; line-height: 1.5; color: #F2F0EB">"I am becoming the person that I wish I had."</p>
+  </div>
+</section>
+
+<!-- PORTFOLIO TEASER -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 120px; display: flex; flex-direction: column; gap: 36px">
+  <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: flex-end">
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <span style="font-size: 12px; letter-spacing: 0.4em; color: #9a9a9a">PORTFOLIO</span>
+      <h2 style="margin: 0; font-weight: 200; font-size: clamp(32px, 3.6vw, 48px)">Through my lens.</h2>
+    </div>
+    <a href="portfolio.html" style="font-size: 14px; letter-spacing: 0.2em; border-bottom: 1px solid #555; padding-bottom: 6px">VIEW THE FULL PORTFOLIO &#8594;</a>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+    <a href="portfolio.html" style="display: block; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 5"><img src="assets/img/teaser-portrait.jpg" alt="Portrait of a woman applying lipstick in warm light" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
+    <a href="portfolio.html" style="display: block; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 5"><img src="assets/img/teaser-wedding.jpg" alt="Wedding couple kissing at golden hour" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
+    <a href="portfolio.html" style="display: block; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 5"><img src="assets/img/teaser-product.jpg" alt="Product shot of a black supplement box" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
+    <a href="portfolio.html" style="display: block; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 5"><img src="assets/img/teaser-moment.jpg" alt="Laughing child in a safari hat" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="border-top: 1px solid #222">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 120px 32px; display: flex; flex-wrap: wrap; gap: 64px">
+    <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 20px">
+      <span style="font-size: 12px; letter-spacing: 0.4em; color: #9a9a9a">THE MAILBOX</span>
+      <h2 style="margin: 0; font-weight: 200; font-size: clamp(34px, 4vw, 52px); line-height: 1.12">Leave something <span style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400">in the mailbox.</span></h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #bdbdbd">A question you want me to ask on the street. Your story. A project or a photo session. You can stay anonymous, and nothing gets posted without your yes.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
+        <a href="https://www.instagram.com/geventure/" style="padding: 12px 18px; border: 1px solid #333; border-radius: 999px; font-size: 13px; letter-spacing: 0.16em">INSTAGRAM &#8599;</a>
+        <a href="https://www.tiktok.com/@geventure" style="padding: 12px 18px; border: 1px solid #333; border-radius: 999px; font-size: 13px; letter-spacing: 0.16em">TIKTOK &#8599;</a>
+        <a href="https://www.youtube.com/@geventure" style="padding: 12px 18px; border: 1px solid #333; border-radius: 999px; font-size: 13px; letter-spacing: 0.16em">YOUTUBE &#8599;</a>
+      </div>
+    </div>
+    <form name="mailbox" method="POST" data-netlify="true" netlify-honeypot="company" action="/thanks.html" style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 18px; padding: 36px; border-radius: 18px; background: #111; border: 1px solid #262626">
+      <label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; letter-spacing: 0.14em; color: #a9a9a9">WHAT ARE YOU LEAVING?
+        <input type="hidden" name="form-name" value="mailbox"><p style="display: none"><label>Leave this empty <input name="company"></label></p>
+        <select name="topic" style="min-height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid #333; background: #0a0a0a; color: #F2F0EB; letter-spacing: 0"><option>A question for the street</option><option>My story</option><option>I want to be interviewed</option><option>A content or photo project</option><option>The card game</option><option>Something else</option></select>
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; letter-spacing: 0.14em; color: #a9a9a9">YOUR MESSAGE
+        <textarea name="message" required rows="5" style="padding: 14px; border-radius: 10px; border: 1px solid #333; background: #0a0a0a; color: #F2F0EB; letter-spacing: 0; resize: vertical"></textarea>
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; letter-spacing: 0.14em; color: #a9a9a9">NAME, EMAIL OR INSTAGRAM (OPTIONAL)
+        <input type="text" name="contact" style="min-height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid #333; background: #0a0a0a; color: #F2F0EB; letter-spacing: 0">
+      </label>
+      <button type="submit" style="min-height: 52px; border-radius: 999px; border: none; background: #F2F0EB; color: #0a0a0a; font-size: 15px; cursor: pointer">Put it in the mailbox</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="border-top: 1px solid #222; padding: 36px 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; max-width: 1240px; margin: 0 auto; font-size: 13px; color: #8f8f8f">
+  <span style="display: flex; align-items: center; gap: 10px"><img src="assets/img/logo-white.png" alt="" style="width: 20px; height: auto">&#169; Geventure &#183; Geoffrey Albury</span>
+  <span style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 15px; color: #bdbdbd">A safe space to share.</span>
+  <a href="mailto:geoffreymalburyjr@gmail.com" style="color: #8f8f8f">geoffreymalburyjr@gmail.com</a>
+</footer>
+</div>
+
+<script>
+(function(){var r=document.getElementById('root');function fit(){var w=window.innerWidth;if(w>=700){r.style.width='1440px';r.style.zoom=Math.min(1,w/1440);}else{r.style.width='';r.style.zoom='';}}window.addEventListener('resize',fit);fit();})();
+
+function makeStrip(el,gap,onMeasure){
+  var step=function(){return el.firstElementChild?el.firstElementChild.offsetWidth+gap:250;};
+  var raf=0;el.addEventListener('scroll',function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){onMeasure&&onMeasure(el,step());});},{passive:true});
+  var g=null;el.justDragged=false;
+  el.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;g={x0:e.clientX,sl:el.scrollLeft,moved:false,id:e.pointerId};});
+  el.addEventListener('pointermove',function(e){if(!g)return;var dx=e.clientX-g.x0;if(!g.moved&&Math.abs(dx)>6){g.moved=true;el.classList.add('dragging');try{el.setPointerCapture(g.id);}catch(_){}}if(g.moved)el.scrollLeft=g.sl-dx;});
+  var up=function(){if(!g)return;var moved=g.moved;g=null;if(!moved)return;var left=el.scrollLeft,s=step();el.classList.remove('dragging');el.scrollLeft=left;el.scrollTo({left:Math.round(left/s)*s,behavior:'smooth'});el.justDragged=true;setTimeout(function(){el.justDragged=false;},60);};
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+  el.addEventListener('dragstart',function(e){e.preventDefault();});
+  requestAnimationFrame(function(){onMeasure&&onMeasure(el,step());});
+  return {prev:function(n){el.scrollBy({left:-step()*(n||1),behavior:'smooth'});},next:function(n){el.scrollBy({left:step()*(n||1),behavior:'smooth'});}};
+}
+
+var IG='https://www.instagram.com/geventure/reel/';
+var feed=[
+      { id: 'DgZEl_LuoXh', posted: '2026-12-01', views: 1702, src: 'assets/reels/newest-1.jpg', video: 'assets/video/newest-1.mp4' },
+      { id: 'DgWnA3SRYHu', posted: '2026-11-30', views: 6264, src: 'assets/reels/newest-2.jpg', video: 'assets/video/newest-2.mp4' },
+      { id: 'DbxHR5aJBuC', posted: '2026-08-08', views: 59600, src: 'assets/reels/DbxHR5aJBuC.jpg' },
+      { id: 'Db-EdJLpQQJ', posted: '2026-08-13', views: 7429, src: 'assets/reels/Db-EdJLpQQJ.jpg' },
+      { id: 'DZYzJcgRMKg', posted: '2026-06-01', views: 6202, src: 'assets/reels/DZYzJcgRMKg.jpg' },
+      { id: 'DcU9lG8xCeP', posted: '2026-08-22', views: 5730, src: 'assets/reels/DcU9lG8xCeP.jpg' },
+      { id: 'DWpUnyRkRPe', posted: '2026-04-02', views: 5720, src: 'assets/reels/DWpUnyRkRPe.jpg' },
+      { id: 'DajbZHwRBVB', posted: '2026-07-01', views: 5109, src: 'assets/reels/DajbZHwRBVB.jpg' },
+      { id: 'DZb499spi-3', posted: '2026-06-02', views: 4997, src: 'assets/reels/DZb499spi-3.jpg' },
+      { id: 'DZRF09yxnry', posted: '2026-05-30', views: 4734, src: 'assets/reels/DZRF09yxnry.jpg' },
+      { id: 'DWWWYgYkQ_g', posted: '2026-03-27', views: 3604, src: 'assets/reels/DWWWYgYkQ_g.jpg' },
+      { id: 'DXHFVIfkXkr', posted: '2026-04-14', views: 3521, src: 'assets/reels/DXHFVIfkXkr.jpg' }
+    ];
+function fmt(n){return n>=1000?(n>=10000?(n/1000).toFixed(1).replace('.0',''):(n/1000).toFixed(1))+'K':String(n);}
+var byNew=feed.slice().sort(function(a,b){return b.posted.localeCompare(a.posted);});
+var clips=byNew.slice(0,2).map(function(c){return Object.assign({},c,{tag:'NEW'});}).concat(byNew.slice(2).sort(function(a,b){return b.views-a.views;}).slice(0,10).map(function(c){return Object.assign({},c,{tag:fmt(c.views)+' VIEWS'});}));
+clips.forEach(function(c,i){c.url=IG+c.id+'/';c.label='Play interview '+(i+1)+', '+c.tag.toLowerCase();});
+var strip=document.getElementById('ivStrip');
+strip.innerHTML=clips.map(function(c,i){return `<button type="button" class="clip" data-i="${i}" aria-label="${c.label}" style="position: relative; flex: 0 0 236px; height: 420px; scroll-snap-align: start; padding: 0; border: none; border-radius: 18px; overflow: hidden; background: #161616; cursor: pointer; font-family: Inter, sans-serif">
+            <img src="${c.src}" alt="" draggable="false" style="width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none">
+            <span class="film" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,0.34) 0%, rgba(10,10,10,0.24) 50%, rgba(10,10,10,0.72) 100%)"></span>
+            <span style="position: absolute; inset: 8px; border: 1px solid rgba(242,240,235,0.2); border-radius: 12px; pointer-events: none"></span>
+            <span style="position: absolute; top: 20px; left: 20px; font-size: 10px; letter-spacing: 0.3em; color: #F2F0EB">${c.tag}</span>
+            <span style="position: absolute; left: 20px; bottom: 20px; display: flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 0.24em; color: #F2F0EB">
+              <span style="width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(242,240,235,0.65); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="#F2F0EB"/></svg></span>
+            </span>
+          </button>`;}).join('');
+var ivs=makeStrip(strip,14);
+document.getElementById('ivPrev').onclick=function(){ivs.prev(2);};
+document.getElementById('ivNext').onclick=function(){ivs.next(2);};
+var player=document.getElementById('player'),stage=document.getElementById('playerStage');
+function openClip(i){var c=clips[i];
+  stage.innerHTML=c.video?'<video src="'+c.video+'" poster="'+c.src+'" controls autoplay playsinline style="height:min(84vh,960px);max-width:100%;aspect-ratio:9/16;border-radius:18px;background:#000;border:1px solid rgba(242,240,235,0.2)"></video>'
+   :'<div style="position:relative;height:min(84vh,960px);aspect-ratio:9/16;max-width:100%;border-radius:18px;overflow:hidden;border:1px solid rgba(242,240,235,0.2)"><img src="'+c.src+'" alt="" style="width:100%;height:100%;object-fit:cover;display:block"><a href="'+c.url+'" target="_blank" rel="noopener" style="position:absolute;left:50%;bottom:28px;transform:translateX(-50%);white-space:nowrap;padding:14px 24px;border-radius:999px;background:rgba(10,10,10,0.75);border:1px solid rgba(242,240,235,0.4);font-size:12px;letter-spacing:0.3em;color:#F2F0EB">PLAY THIS INTERVIEW &#8599;</a></div>';
+  document.getElementById('playerTag').textContent=c.tag;player.style.display='flex';document.body.style.overflow='hidden';}
+function closeClip(){player.style.display='none';stage.innerHTML='';document.body.style.overflow='';}
+strip.addEventListener('click',function(e){var b=e.target.closest('.clip');if(!b||strip.justDragged)return;openClip(+b.dataset.i);});
+document.getElementById('playerClose').onclick=closeClip;
+player.addEventListener('click',function(e){if(e.target===player)closeClip();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&player.style.display==='flex')closeClip();});
+
+var deck=[{"num": "I", "level": "I · THE SURFACE", "sub": "FOR ANYONE", "q": "What's something you noticed today that most people missed?"}, {"num": "I", "level": "I · THE SURFACE", "sub": "FOR ANYONE", "q": "When do you feel most like yourself?"}, {"num": "I", "level": "I · THE SURFACE", "sub": "FOR ANYONE", "q": "What small thing can make your whole day better?"}, {"num": "I", "level": "I · THE SURFACE", "sub": "FOR ANYONE", "q": "Who was the last person who made you feel really understood?"}, {"num": "I", "level": "I · THE SURFACE", "sub": "FOR ANYONE", "q": "What smell, sound or song reminds you of home?"}, {"num": "I", "level": "I · THE SURFACE", "sub": "FOR ANYONE", "q": "What are you dealing with today that no one can see?"}, {"num": "I", "level": "I · THE SURFACE", "sub": "FOR ANYONE", "q": "What helps you truly relax?"}, {"num": "I", "level": "I · THE SURFACE", "sub": "FOR ANYONE", "q": "What do you love that you rarely get to talk about?"}, {"num": "I", "level": "I · THE SURFACE", "sub": "FOR ANYONE", "q": "How do you really feel right now? You can't say “fine.”"}, {"num": "I", "level": "I · THE SURFACE", "sub": "FOR ANYONE", "q": "What did you want to be when you were little?"}, {"num": "I", "level": "I · THE SURFACE", "sub": "FOR ANYONE", "q": "What place makes you feel calm?"}, {"num": "I", "level": "I · THE SURFACE", "sub": "FOR ANYONE", "q": "What's a compliment you've never forgotten?"}, {"num": "I", "level": "I · THE SURFACE", "sub": "FOR ANYONE", "q": "What are you proud of that you don't talk about much?"}, {"num": "I", "level": "I · THE SURFACE", "sub": "FOR ANYONE", "q": "What's the last thing that made you laugh really hard?"}, {"num": "I", "level": "I · THE SURFACE", "sub": "FOR ANYONE", "q": "If today had a title, what would it be?"}, {"num": "II", "level": "II · THE SHADOW", "sub": "ABOUT YOU", "q": "What's a fear you've never said out loud?"}, {"num": "II", "level": "II · THE SHADOW", "sub": "ABOUT YOU", "q": "What do people count on you for that's getting hard to carry?"}, {"num": "II", "level": "II · THE SHADOW", "sub": "ABOUT YOU", "q": "When did you first feel like you had to be the strong one?"}, {"num": "II", "level": "II · THE SHADOW", "sub": "ABOUT YOU", "q": "What do you pretend not to care about?"}, {"num": "II", "level": "II · THE SHADOW", "sub": "ABOUT YOU", "q": "What do you believe about yourself that isn't true?"}, {"num": "II", "level": "II · THE SHADOW", "sub": "ABOUT YOU", "q": "When do you hold yourself back so others feel comfortable?"}, {"num": "II", "level": "II · THE SHADOW", "sub": "ABOUT YOU", "q": "What mistake taught you the most about yourself?"}, {"num": "II", "level": "II · THE SHADOW", "sub": "ABOUT YOU", "q": "What do you wish someone would ask you?"}, {"num": "II", "level": "II · THE SHADOW", "sub": "ABOUT YOU", "q": "What are you scared people would think if they really knew you?"}, {"num": "II", "level": "II · THE SHADOW", "sub": "ABOUT YOU", "q": "What did you need as a kid that you never got?"}, {"num": "II", "level": "II · THE SHADOW", "sub": "ABOUT YOU", "q": "What feeling is hardest for you to show?"}, {"num": "II", "level": "II · THE SHADOW", "sub": "ABOUT YOU", "q": "What have you outgrown but still hold on to?"}, {"num": "II", "level": "II · THE SHADOW", "sub": "ABOUT YOU", "q": "What's the most honest thing you could say about your life right now?"}, {"num": "II", "level": "II · THE SHADOW", "sub": "ABOUT YOU", "q": "How do you protect yourself when you feel unsafe?"}, {"num": "II", "level": "II · THE SHADOW", "sub": "ABOUT YOU", "q": "Who do you still need to forgive? Could it be you?"}, {"num": "II", "level": "II · THE SHADOW", "sub": "ABOUT YOU", "q": "What side of you only comes out when you're alone?"}, {"num": "II", "level": "II · THE SHADOW", "sub": "ABOUT YOU", "q": "Where in your life are you still pretending?"}, {"num": "II", "level": "II · THE SHADOW", "sub": "ABOUT YOU", "q": "What would you do if you stopped waiting for someone to say yes?"}, {"num": "II", "level": "II · THE SHADOW", "sub": "ABOUT YOU", "q": "What do you always say about your past that might not be the whole truth?"}, {"num": "II", "level": "II · THE SHADOW", "sub": "ABOUT YOU", "q": "What could you do today that future you would thank you for?"}];
+var flip=document.getElementById('flip'),btn=document.getElementById('drawBtn');
+var ci=-1,busy=false;
+function setCard(n){var d=deck[n];document.querySelectorAll('.cnum').forEach(function(x){x.textContent=d.num;});document.getElementById('clevel').textContent=d.level;document.getElementById('csub').textContent=d.sub;document.getElementById('cq').textContent=d.q;}
+function pick(){var n;do{n=Math.floor(Math.random()*deck.length);}while(n===ci&&deck.length>1);return n;}
+function draw(){if(busy)return;busy=true;
+  if(ci<0){ci=Math.floor(Date.now()/864e5)%deck.length;setCard(ci);flip.classList.add('turned');btn.textContent='Draw another';flip.setAttribute('aria-label','Draw another card');setTimeout(function(){busy=false;},900);return;}
+  flip.classList.add('leaving');
+  setTimeout(function(){flip.style.transition='none';flip.classList.remove('leaving','turned');ci=pick();setCard(ci);void flip.offsetWidth;flip.style.transition='';
+    setTimeout(function(){flip.classList.add('turned');setTimeout(function(){busy=false;},900);},120);},600);}
+btn.addEventListener('click',draw);flip.addEventListener('click',draw);
+</script>
+</body>
+</html>
